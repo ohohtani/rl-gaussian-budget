@@ -1,0 +1,144 @@
+
+== ALL scenes (n=130 scenes, m=0.75) ==
+method                         PSNR             SSIM     LPIPS   
+original (no merge)            27.223           0.8869   0.1146   
+random                         21.581           0.6937   0.3608   
+colvar rule                    22.022           0.7865   0.2356   
+depth rule                     21.866           0.8220   0.2044   
+REINFORCE                      21.444 +-0.494   0.8175   0.2118   (5 seeds)
+REINFORCE + block reward       22.982 +-0.075   0.8150   0.2200   (5 seeds)
+PPO                            22.473 +-0.227   0.8131   0.2204   (5 seeds)
+PPO + block reward             23.199 +-0.016   0.8094   0.2323   (5 seeds)
+GRPO (scene reward)            22.505 +-0.039   0.8176   0.2156   (5 seeds)
+GRPO (scene reward = -MSE)     22.460 +-0.101   0.8198   0.2136   (5 seeds)
+block-reward GRPO (ours)       23.155 +-0.044   0.8176   0.2195   (5 seeds)
+block-reward GRPO, MSE+LPIPS reward 22.966 +-0.088   0.8261   0.2076   (3 seeds)
+PPO + block reward, MSE+LPIPS  22.999 +-0.096   0.8250   0.2085   (3 seeds)
+per-scene opt (150 renders)    23.789           0.8223   0.2252   
+paired vs block-reward GRPO: diff (method - ours), p, #scenes where OURS is better
+  random                       PSNR -1.574 p=2.3e-38 ours 126/130 | SSIM -0.124 p=1.9e-45 ours 130/130 | LPIPS +0.141 p=7.1e-69 ours 130/130
+  colvar rule                  PSNR -1.133 p=9.7e-29 ours 119/130 | SSIM -0.031 p=4.4e-26 ours 123/130 | LPIPS +0.016 p=1.2e-12 ours 101/130
+  depth rule                   PSNR -1.289 p=1.4e-29 ours 127/130 | SSIM +0.004 p=2.9e-02 ours 52/130 | LPIPS -0.015 p=2.3e-14 ours 31/130
+  REINFORCE                    PSNR -1.711 p=2.0e-36 ours 128/130 | SSIM -0.000 p=9.4e-01 ours 73/130 | LPIPS -0.008 p=1.4e-07 ours 45/130
+  REINFORCE + block reward     PSNR -0.173 p=2.2e-20 ours 109/130 | SSIM -0.003 p=1.1e-06 ours 94/130 | LPIPS +0.001 p=3.1e-01 ours 75/130
+  PPO                          PSNR -0.682 p=6.3e-32 ours 125/130 | SSIM -0.005 p=1.5e-04 ours 89/130 | LPIPS +0.001 p=3.5e-01 ours 71/130
+  PPO + block reward           PSNR +0.044 p=3.4e-05 ours 48/130 | SSIM -0.008 p=7.2e-23 ours 119/130 | LPIPS +0.013 p=5.2e-30 ours 122/130
+  GRPO (scene reward)          PSNR -0.650 p=5.6e-30 ours 125/130 | SSIM +0.000 p=9.9e-01 ours 60/130 | LPIPS -0.004 p=3.1e-05 ours 45/130
+  GRPO (scene reward = -MSE)   PSNR -0.695 p=2.2e-30 ours 126/130 | SSIM +0.002 p=9.5e-02 ours 54/130 | LPIPS -0.006 p=1.2e-07 ours 44/130
+  block-reward GRPO, MSE+LPIPS reward PSNR -0.189 p=1.1e-13 ours 103/130 | SSIM +0.008 p=3.9e-16 ours 18/130 | LPIPS -0.012 p=1.3e-21 ours 18/130
+  PPO + block reward, MSE+LPIPS PSNR -0.156 p=5.2e-08 ours 98/130 | SSIM +0.007 p=2.8e-14 ours 19/130 | LPIPS -0.011 p=1.3e-18 ours 14/130
+  per-scene opt (150 renders)  PSNR +0.635 p=7.7e-27 ours 12/130 | SSIM +0.005 p=2.3e-03 ours 55/130 | LPIPS +0.006 p=2.3e-04 ours 87/130
+
+== NEW scenes only (not the 40 used during development) (n=90 scenes, m=0.75) ==
+method                         PSNR             SSIM     LPIPS   
+original (no merge)            27.691           0.8912   0.1135   
+random                         21.484           0.6845   0.3692   
+colvar rule                    21.919           0.7822   0.2417   
+depth rule                     21.736           0.8212   0.2073   
+REINFORCE                      21.293 +-0.489   0.8162   0.2152   (5 seeds)
+REINFORCE + block reward       22.944 +-0.081   0.8129   0.2243   (5 seeds)
+PPO                            22.395 +-0.241   0.8107   0.2252   (5 seeds)
+PPO + block reward             23.160 +-0.016   0.8079   0.2363   (5 seeds)
+GRPO (scene reward)            22.429 +-0.052   0.8158   0.2195   (5 seeds)
+GRPO (scene reward = -MSE)     22.383 +-0.097   0.8182   0.2174   (5 seeds)
+block-reward GRPO (ours)       23.110 +-0.055   0.8158   0.2237   (5 seeds)
+block-reward GRPO, MSE+LPIPS reward 22.916 +-0.095   0.8247   0.2116   (3 seeds)
+PPO + block reward, MSE+LPIPS  22.947 +-0.088   0.8235   0.2129   (3 seeds)
+per-scene opt (150 renders)    23.825           0.8213   0.2296   
+paired vs block-reward GRPO: diff (method - ours), p, #scenes where OURS is better
+  random                       PSNR -1.625 p=4.3e-30 ours 87/90 | SSIM -0.131 p=3.1e-34 ours 90/90 | LPIPS +0.145 p=2.9e-49 ours 90/90
+  colvar rule                  PSNR -1.191 p=1.9e-22 ours 82/90 | SSIM -0.034 p=1.6e-20 ours 88/90 | LPIPS +0.018 p=5.0e-10 ours 73/90
+  depth rule                   PSNR -1.373 p=7.7e-24 ours 89/90 | SSIM +0.005 p=2.6e-02 ours 33/90 | LPIPS -0.016 p=2.4e-11 ours 21/90
+  REINFORCE                    PSNR -1.817 p=2.1e-28 ours 89/90 | SSIM +0.000 p=8.5e-01 ours 50/90 | LPIPS -0.009 p=3.6e-06 ours 31/90
+  REINFORCE + block reward     PSNR -0.166 p=1.0e-15 ours 76/90 | SSIM -0.003 p=1.3e-05 ours 65/90 | LPIPS +0.001 p=3.3e-01 ours 54/90
+  PPO                          PSNR -0.715 p=2.1e-24 ours 87/90 | SSIM -0.005 p=3.9e-04 ours 64/90 | LPIPS +0.001 p=2.2e-01 ours 52/90
+  PPO + block reward           PSNR +0.051 p=1.3e-04 ours 34/90 | SSIM -0.008 p=1.0e-17 ours 81/90 | LPIPS +0.013 p=3.0e-23 ours 83/90
+  GRPO (scene reward)          PSNR -0.680 p=1.7e-22 ours 87/90 | SSIM +0.000 p=1.0e+00 ours 39/90 | LPIPS -0.004 p=4.1e-04 ours 32/90
+  GRPO (scene reward = -MSE)   PSNR -0.726 p=9.3e-23 ours 88/90 | SSIM +0.002 p=1.3e-01 ours 35/90 | LPIPS -0.006 p=1.2e-05 ours 32/90
+  block-reward GRPO, MSE+LPIPS reward PSNR -0.193 p=2.3e-10 ours 73/90 | SSIM +0.009 p=8.6e-14 ours 11/90 | LPIPS -0.012 p=7.2e-16 ours 13/90
+  PPO + block reward, MSE+LPIPS PSNR -0.162 p=6.4e-06 ours 70/90 | SSIM +0.008 p=7.9e-11 ours 14/90 | LPIPS -0.011 p=3.0e-12 ours 9/90
+  per-scene opt (150 renders)  PSNR +0.715 p=5.6e-21 ours 5/90 | SSIM +0.006 p=2.0e-03 ours 38/90 | LPIPS +0.006 p=7.4e-04 ours 59/90
+
+== OLD 40 scenes (sanity: must equal the earlier tables) (n=40 scenes, m=0.75) ==
+method                         PSNR             SSIM     LPIPS   
+original (no merge)            26.170           0.8773   0.1169   
+random                         21.800           0.7144   0.3417   
+colvar rule                    22.253           0.7962   0.2219   
+depth rule                     22.157           0.8239   0.1978   
+REINFORCE                      21.785 +-0.511   0.8204   0.2040   (5 seeds)
+REINFORCE + block reward       23.068 +-0.066   0.8199   0.2103   (5 seeds)
+PPO                            22.648 +-0.202   0.8186   0.2095   (5 seeds)
+PPO + block reward             23.284 +-0.034   0.8128   0.2233   (5 seeds)
+GRPO (scene reward)            22.675 +-0.053   0.8218   0.2067   (5 seeds)
+GRPO (scene reward = -MSE)     22.632 +-0.117   0.8234   0.2051   (5 seeds)
+block-reward GRPO (ours)       23.257 +-0.028   0.8217   0.2099   (5 seeds)
+block-reward GRPO, MSE+LPIPS reward 23.079 +-0.074   0.8293   0.1987   (3 seeds)
+PPO + block reward, MSE+LPIPS  23.114 +-0.115   0.8285   0.1986   (3 seeds)
+per-scene opt (150 renders)    23.710           0.8244   0.2153   
+paired vs block-reward GRPO: diff (method - ours), p, #scenes where OURS is better
+  random                       PSNR -1.457 p=3.4e-10 ours 39/40 | SSIM -0.107 p=5.8e-13 ours 40/40 | LPIPS +0.132 p=4.3e-21 ours 40/40
+  colvar rule                  PSNR -1.004 p=7.2e-08 ours 37/40 | SSIM -0.026 p=4.2e-07 ours 35/40 | LPIPS +0.012 p=6.6e-04 ours 28/40
+  depth rule                   PSNR -1.100 p=1.4e-07 ours 38/40 | SSIM +0.002 p=5.6e-01 ours 19/40 | LPIPS -0.012 p=2.5e-04 ours 10/40
+  REINFORCE                    PSNR -1.471 p=9.0e-10 ours 39/40 | SSIM -0.001 p=6.9e-01 ours 23/40 | LPIPS -0.006 p=1.4e-02 ours 14/40
+  REINFORCE + block reward     PSNR -0.189 p=1.9e-06 ours 33/40 | SSIM -0.002 p=3.0e-02 ours 29/40 | LPIPS +0.000 p=7.2e-01 ours 21/40
+  PPO                          PSNR -0.608 p=5.3e-09 ours 38/40 | SSIM -0.003 p=1.4e-01 ours 25/40 | LPIPS -0.000 p=7.3e-01 ours 19/40
+  PPO + block reward           PSNR +0.028 p=1.0e-01 ours 14/40 | SSIM -0.009 p=4.5e-07 ours 38/40 | LPIPS +0.013 p=9.7e-09 ours 39/40
+  GRPO (scene reward)          PSNR -0.581 p=7.2e-09 ours 38/40 | SSIM +0.000 p=9.9e-01 ours 21/40 | LPIPS -0.003 p=2.8e-02 ours 13/40
+  GRPO (scene reward = -MSE)   PSNR -0.625 p=5.3e-09 ours 38/40 | SSIM +0.002 p=4.8e-01 ours 19/40 | LPIPS -0.005 p=2.2e-03 ours 12/40
+  block-reward GRPO, MSE+LPIPS reward PSNR -0.178 p=1.4e-04 ours 30/40 | SSIM +0.008 p=3.0e-04 ours 7/40 | LPIPS -0.011 p=5.3e-07 ours 5/40
+  PPO + block reward, MSE+LPIPS PSNR -0.142 p=2.6e-03 ours 28/40 | SSIM +0.007 p=1.0e-04 ours 5/40 | LPIPS -0.011 p=6.3e-08 ours 5/40
+  per-scene opt (150 renders)  PSNR +0.453 p=7.6e-08 ours 7/40 | SSIM +0.003 p=3.6e-01 ours 17/40 | LPIPS +0.005 p=9.7e-02 ours 28/40
+
+== direct comparisons, NEW 90 scenes (not used for hyper-parameter selection) (n=90 scenes): A - B, paired 95% CI over scenes, two-sided paired t-test; 'A better' counts scenes (PSNR/SSIM higher, LPIPS lower), ties listed ==
+  reinforce_loc  vs reinforce      PSNR +1.651 [+1.445,+1.856] p=7.5e-28 A better 89/90 ties 0 | SSIM -0.0033 [-0.0072,+0.0005] p=9.0e-02 A better 45/90 ties 0 | LPIPS +0.0091 [+0.0057,+0.0125] p=7.7e-07 A better 27/90 ties 0
+  ppo_loc        vs ppo            PSNR +0.766 [+0.660,+0.872] p=8.4e-25 A better 86/90 ties 0 | SSIM -0.0028 [-0.0065,+0.0009] p=1.4e-01 A better 37/90 ties 0 | LPIPS +0.0110 [+0.0074,+0.0146] p=3.2e-08 A better 23/90 ties 0
+  lgrpo          vs grpo           PSNR +0.680 [+0.577,+0.783] p=1.7e-22 A better 87/90 ties 0 | SSIM -0.0000 [-0.0027,+0.0027] p=1.0e+00 A better 39/90 ties 0 | LPIPS +0.0042 [+0.0019,+0.0065] p=4.1e-04 A better 32/90 ties 0
+  lgrpo_lp       vs lgrpo          PSNR -0.193 [-0.247,-0.140] p=2.3e-10 A better 17/90 ties 0 | SSIM +0.0089 [+0.0069,+0.0109] p=8.6e-14 A better 79/90 ties 0 | LPIPS -0.0121 [-0.0146,-0.0097] p=7.2e-16 A better 77/90 ties 0
+  ppo_loclp      vs ppo_loc        PSNR -0.213 [-0.276,-0.150] p=1.9e-09 A better 14/90 ties 0 | SSIM +0.0155 [+0.0129,+0.0182] p=6.5e-20 A better 85/90 ties 0 | LPIPS -0.0234 [-0.0270,-0.0198] p=3.6e-22 A better 85/90 ties 0
+  ppo_loclp      vs lgrpo_lp       PSNR +0.031 [-0.024,+0.086] p=2.6e-01 A better 54/90 ties 0 | SSIM -0.0012 [-0.0026,+0.0002] p=8.5e-02 A better 34/90 ties 0 | LPIPS +0.0013 [-0.0003,+0.0029] p=1.2e-01 A better 40/90 ties 0
+  lgrpo          vs grpo_mse       PSNR +0.726 [+0.618,+0.835] p=9.3e-23 A better 88/90 ties 0 | SSIM -0.0024 [-0.0055,+0.0007] p=1.3e-01 A better 35/90 ties 0 | LPIPS +0.0064 [+0.0036,+0.0091] p=1.2e-05 A better 32/90 ties 0
+  grpo_mse       vs grpo           PSNR -0.046 [-0.068,-0.024] p=7.8e-05 A better 29/90 ties 0 | SSIM +0.0024 [+0.0015,+0.0033] p=1.8e-06 A better 65/90 ties 0 | LPIPS -0.0021 [-0.0031,-0.0012] p=2.2e-05 A better 62/90 ties 0
+  Holm-adjusted p (PSNR, 3 main hypotheses): reinforce_loc vs reinforce 2.2e-27, ppo_loc vs ppo 1.7e-24, lgrpo vs grpo 1.7e-22
+  seed level (each run = one sample, scene-mean PSNR, Welch t-test):
+    reinforce_loc  vs reinforce      +1.651 dB  p=5.9e-04  (seeds 5 vs 5; A mean 22.944 min 22.833 max 22.988 | B mean 21.293 min 20.825 max 21.663; min A > max B: True)
+    ppo_loc        vs ppo            +0.766 dB  p=8.8e-04  (seeds 5 vs 5; A mean 23.160 min 23.142 max 23.174 | B mean 22.395 min 22.147 max 22.685; min A > max B: True)
+    lgrpo          vs grpo           +0.680 dB  p=7.3e-09  (seeds 5 vs 5; A mean 23.110 min 23.058 max 23.153 | B mean 22.429 min 22.380 max 22.470; min A > max B: True)
+  seed level, scene reward = -MSE control (additional comparisons, not Holm-adjusted):
+    lgrpo          vs grpo_mse       +0.726 dB  p=1.1e-06  (seeds 5 vs 5; A mean 23.110 min 23.058 max 23.153 | B mean 22.383 min 22.297 max 22.479; min A > max B: True)
+    grpo_mse       vs grpo           -0.046 dB  p=2.9e-01  (seeds 5 vs 5; A mean 22.383 min 22.297 max 22.479 | B mean 22.429 min 22.380 max 22.470; min A > max B: False)
+
+== direct comparisons, ALL scenes (n=130 scenes): A - B, paired 95% CI over scenes, two-sided paired t-test; 'A better' counts scenes (PSNR/SSIM higher, LPIPS lower), ties listed ==
+  reinforce_loc  vs reinforce      PSNR +1.537 [+1.361,+1.714] p=2.7e-35 A better 128/130 ties 0 | SSIM -0.0025 [-0.0057,+0.0008] p=1.3e-01 A better 68/130 ties 0 | LPIPS +0.0082 [+0.0055,+0.0110] p=2.4e-08 A better 43/130 ties 0
+  ppo_loc        vs ppo            PSNR +0.726 [+0.635,+0.816] p=3.7e-32 A better 123/130 ties 0 | SSIM -0.0037 [-0.0069,-0.0005] p=2.3e-02 A better 51/130 ties 0 | LPIPS +0.0119 [+0.0089,+0.0149] p=2.5e-12 A better 31/130 ties 0
+  lgrpo          vs grpo           PSNR +0.650 [+0.564,+0.736] p=5.6e-30 A better 125/130 ties 0 | SSIM -0.0000 [-0.0023,+0.0023] p=9.9e-01 A better 60/130 ties 0 | LPIPS +0.0039 [+0.0021,+0.0057] p=3.1e-05 A better 45/130 ties 0
+  lgrpo_lp       vs lgrpo          PSNR -0.189 [-0.234,-0.144] p=1.1e-13 A better 27/130 ties 0 | SSIM +0.0085 [+0.0067,+0.0103] p=3.9e-16 A better 112/130 ties 0 | LPIPS -0.0119 [-0.0139,-0.0098] p=1.3e-21 A better 112/130 ties 0
+  ppo_loclp      vs ppo_loc        PSNR -0.200 [-0.251,-0.148] p=3.8e-12 A better 26/130 ties 0 | SSIM +0.0156 [+0.0132,+0.0179] p=1.3e-25 A better 123/130 ties 0 | LPIPS -0.0238 [-0.0268,-0.0208] p=1.2e-31 A better 125/130 ties 0
+  ppo_loclp      vs lgrpo_lp       PSNR +0.033 [-0.010,+0.076] p=1.3e-01 A better 76/130 ties 0 | SSIM -0.0011 [-0.0022,-0.0000] p=4.9e-02 A better 51/130 ties 0 | LPIPS +0.0009 [-0.0004,+0.0021] p=1.6e-01 A better 61/130 ties 0
+  lgrpo          vs grpo_mse       PSNR +0.695 [+0.604,+0.786] p=2.2e-30 A better 126/130 ties 0 | SSIM -0.0022 [-0.0047,+0.0004] p=9.5e-02 A better 54/130 ties 0 | LPIPS +0.0059 [+0.0038,+0.0080] p=1.2e-07 A better 44/130 ties 0
+  grpo_mse       vs grpo           PSNR -0.045 [-0.062,-0.029] p=2.5e-07 A better 37/130 ties 0 | SSIM +0.0022 [+0.0015,+0.0029] p=7.3e-09 A better 97/130 ties 0 | LPIPS -0.0020 [-0.0027,-0.0013] p=1.0e-07 A better 90/130 ties 0
+  Holm-adjusted p (PSNR, 3 main hypotheses): reinforce_loc vs reinforce 8.1e-35, ppo_loc vs ppo 7.5e-32, lgrpo vs grpo 5.6e-30
+  seed level (each run = one sample, scene-mean PSNR, Welch t-test):
+    reinforce_loc  vs reinforce      +1.537 dB  p=8.4e-04  (seeds 5 vs 5; A mean 22.982 min 22.879 max 23.026 | B mean 21.444 min 20.988 max 21.820; min A > max B: True)
+    ppo_loc        vs ppo            +0.726 dB  p=8.6e-04  (seeds 5 vs 5; A mean 23.199 min 23.182 max 23.211 | B mean 22.473 min 22.254 max 22.750; min A > max B: True)
+    lgrpo          vs grpo           +0.650 dB  p=1.7e-09  (seeds 5 vs 5; A mean 23.155 min 23.115 max 23.196 | B mean 22.505 min 22.460 max 22.533; min A > max B: True)
+  seed level, scene reward = -MSE control (additional comparisons, not Holm-adjusted):
+    lgrpo          vs grpo_mse       +0.695 dB  p=5.2e-06  (seeds 5 vs 5; A mean 23.155 min 23.115 max 23.196 | B mean 22.460 min 22.375 max 22.554; min A > max B: True)
+    grpo_mse       vs grpo           -0.045 dB  p=3.0e-01  (seeds 5 vs 5; A mean 22.460 min 22.375 max 22.554 | B mean 22.505 min 22.460 max 22.533; min A > max B: False)
+
+== direct comparisons, OLD 40 development scenes (n=40 scenes): A - B, paired 95% CI over scenes, two-sided paired t-test; 'A better' counts scenes (PSNR/SSIM higher, LPIPS lower), ties listed ==
+  reinforce_loc  vs reinforce      PSNR +1.282 [+0.943,+1.621] p=2.8e-09 A better 39/40 ties 0 | SSIM -0.0005 [-0.0066,+0.0056] p=8.6e-01 A better 23/40 ties 0 | LPIPS +0.0062 [+0.0016,+0.0109] p=1.0e-02 A better 16/40 ties 0
+  ppo_loc        vs ppo            PSNR +0.636 [+0.461,+0.810] p=6.6e-09 A better 37/40 ties 0 | SSIM -0.0058 [-0.0120,+0.0005] p=7.0e-02 A better 14/40 ties 0 | LPIPS +0.0138 [+0.0080,+0.0196] p=2.2e-05 A better 8/40 ties 0
+  lgrpo          vs grpo           PSNR +0.581 [+0.421,+0.741] p=7.2e-09 A better 38/40 ties 0 | SSIM -0.0000 [-0.0043,+0.0042] p=9.9e-01 A better 21/40 ties 0 | LPIPS +0.0032 [+0.0004,+0.0061] p=2.8e-02 A better 13/40 ties 0
+  lgrpo_lp       vs lgrpo          PSNR -0.178 [-0.263,-0.093] p=1.4e-04 A better 10/40 ties 0 | SSIM +0.0076 [+0.0037,+0.0114] p=3.0e-04 A better 33/40 ties 0 | LPIPS -0.0113 [-0.0151,-0.0075] p=5.3e-07 A better 35/40 ties 0
+  ppo_loclp      vs ppo_loc        PSNR -0.170 [-0.262,-0.078] p=5.9e-04 A better 12/40 ties 0 | SSIM +0.0157 [+0.0106,+0.0207] p=1.9e-07 A better 38/40 ties 0 | LPIPS -0.0247 [-0.0304,-0.0190] p=1.0e-10 A better 40/40 ties 0
+  ppo_loclp      vs lgrpo_lp       PSNR +0.036 [-0.033,+0.104] p=3.0e-01 A better 22/40 ties 0 | SSIM -0.0008 [-0.0026,+0.0010] p=3.5e-01 A better 17/40 ties 0 | LPIPS -0.0000 [-0.0019,+0.0018] p=9.6e-01 A better 21/40 ties 0
+  lgrpo          vs grpo_mse       PSNR +0.625 [+0.455,+0.794] p=5.3e-09 A better 38/40 ties 0 | SSIM -0.0017 [-0.0064,+0.0031] p=4.8e-01 A better 19/40 ties 0 | LPIPS +0.0049 [+0.0019,+0.0079] p=2.2e-03 A better 12/40 ties 0
+  grpo_mse       vs grpo           PSNR -0.043 [-0.064,-0.023] p=1.4e-04 A better 8/40 ties 0 | SSIM +0.0017 [+0.0008,+0.0025] p=3.7e-04 A better 32/40 ties 0 | LPIPS -0.0017 [-0.0025,-0.0008] p=2.5e-04 A better 28/40 ties 0
+  Holm-adjusted p (PSNR, 3 main hypotheses): reinforce_loc vs reinforce 8.4e-09, ppo_loc vs ppo 1.3e-08, lgrpo vs grpo 1.3e-08
+  seed level (each run = one sample, scene-mean PSNR, Welch t-test):
+    reinforce_loc  vs reinforce      +1.282 dB  p=2.0e-03  (seeds 5 vs 5; A mean 23.068 min 22.983 max 23.127 | B mean 21.785 min 21.323 max 22.172; min A > max B: True)
+    ppo_loc        vs ppo            +0.636 dB  p=7.7e-04  (seeds 5 vs 5; A mean 23.284 min 23.253 max 23.323 | B mean 22.648 min 22.494 max 22.897; min A > max B: True)
+    lgrpo          vs grpo           +0.581 dB  p=1.5e-07  (seeds 5 vs 5; A mean 23.257 min 23.238 max 23.293 | B mean 22.675 min 22.622 max 22.720; min A > max B: True)
+  seed level, scene reward = -MSE control (additional comparisons, not Holm-adjusted):
+    lgrpo          vs grpo_mse       +0.625 dB  p=6.7e-05  (seeds 5 vs 5; A mean 23.257 min 23.238 max 23.293 | B mean 22.632 min 22.543 max 22.741; min A > max B: True)
+    grpo_mse       vs grpo           -0.043 dB  p=3.9e-01  (seeds 5 vs 5; A mean 22.632 min 22.543 max 22.741 | B mean 22.675 min 22.622 max 22.720; min A > max B: False)

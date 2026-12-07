@@ -1,0 +1,7 @@
+# keep line endings fixed whatever the cloner's core.autocrlf is
+* text=auto
+*.sh text eol=lf
+*.bat text eol=crlf
+*.png binary
+*.pdf binary
+*.pptx binary

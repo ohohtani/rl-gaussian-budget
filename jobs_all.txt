@@ -1,0 +1,93 @@
+# Every training run behind the report tables (python run_jobs.py --gpus 0 runs them, skipping finished ones).
+# Run names = <mode>_m<m>_s<seed><tag>; the tags (_fix, _x, _alg, ...) only record the batch a run was started in.
+# All runs: 2000 steps, lr 3e-4, G 8, kappa 2, eval every 250 steps on the first 40 test scenes, unless a flag says otherwise.
+
+# scene-reward GRPO
+--mode grpo --seed 0 --tag _fix_plain --steps 2000 --eval_every 250
+--mode grpo --seed 1 --tag _fix_plain_s1 --steps 2000 --eval_every 250
+--mode grpo --seed 2 --tag _fix_plain_s2 --steps 2000 --eval_every 250
+--mode grpo --seed 3 --tag _x --steps 2000 --eval_every 250
+--mode grpo --seed 4 --tag _x --steps 2000 --eval_every 250
+
+# block-reward GRPO (main method)
+--mode lgrpo --seed 0 --tag _fix --steps 2000 --eval_every 250
+--mode lgrpo --seed 1 --tag _fix_s1 --steps 2000 --eval_every 250
+--mode lgrpo --seed 2 --tag _fix_s2 --steps 2000 --eval_every 250
+--mode lgrpo --seed 3 --tag _x --steps 2000 --eval_every 250
+--mode lgrpo --seed 4 --tag _x --steps 2000 --eval_every 250
+
+# REINFORCE
+--mode reinforce --seed 0 --tag _alg --steps 2000 --eval_every 250
+--mode reinforce --seed 1 --tag _alg --steps 2000 --eval_every 250
+--mode reinforce --seed 2 --tag _alg --steps 2000 --eval_every 250
+--mode reinforce --seed 3 --tag _alg --steps 2000 --eval_every 250
+--mode reinforce --seed 4 --tag _alg --steps 2000 --eval_every 250
+
+# REINFORCE + block reward
+--mode reinforce --local --seed 0 --tag _loc --steps 2000 --eval_every 250
+--mode reinforce --local --seed 1 --tag _loc --steps 2000 --eval_every 250
+--mode reinforce --local --seed 2 --tag _loc --steps 2000 --eval_every 250
+--mode reinforce --local --seed 3 --tag _loc --steps 2000 --eval_every 250
+--mode reinforce --local --seed 4 --tag _loc --steps 2000 --eval_every 250
+
+# PPO
+--mode ppo --seed 0 --tag _alg --steps 2000 --eval_every 250
+--mode ppo --seed 1 --tag _alg --steps 2000 --eval_every 250
+--mode ppo --seed 2 --tag _alg --steps 2000 --eval_every 250
+--mode ppo --seed 3 --tag _alg --steps 2000 --eval_every 250
+--mode ppo --seed 4 --tag _alg --steps 2000 --eval_every 250
+
+# PPO + block reward
+--mode ppo --local --seed 0 --tag _loc --steps 2000 --eval_every 250
+--mode ppo --local --seed 1 --tag _loc --steps 2000 --eval_every 250
+--mode ppo --local --seed 2 --tag _loc --steps 2000 --eval_every 250
+--mode ppo --local --seed 3 --tag _loc --steps 2000 --eval_every 250
+--mode ppo --local --seed 4 --tag _loc --steps 2000 --eval_every 250
+
+# block-reward GRPO, MSE + 0.05 LPIPS block reward
+--mode lgrpo --lpips_w 0.05 --seed 0 --tag _lp --steps 2000 --eval_every 250
+--mode lgrpo --lpips_w 0.05 --seed 1 --tag _lp --steps 2000 --eval_every 250
+--mode lgrpo --lpips_w 0.05 --seed 2 --tag _lp --steps 2000 --eval_every 250
+
+# PPO + block reward, MSE + 0.05 LPIPS
+--mode ppo --local --lpips_w 0.05 --seed 0 --tag _loclp --steps 2000 --eval_every 250
+--mode ppo --local --lpips_w 0.05 --seed 1 --tag _loclp --steps 2000 --eval_every 250
+--mode ppo --local --lpips_w 0.05 --seed 2 --tag _loclp --steps 2000 --eval_every 250
+
+# control: scene-reward GRPO with the scene reward = -MSE instead of PSNR
+--mode grpo --scene_reward mse --seed 0 --tag _smse --steps 2000 --eval_every 250
+--mode grpo --scene_reward mse --seed 1 --tag _smse --steps 2000 --eval_every 250
+--mode grpo --scene_reward mse --seed 2 --tag _smse --steps 2000 --eval_every 250
+--mode grpo --scene_reward mse --seed 3 --tag _smse --steps 2000 --eval_every 250
+--mode grpo --scene_reward mse --seed 4 --tag _smse --steps 2000 --eval_every 250
+
+# hyper-parameter study of block-reward GRPO (40 test scenes; run on a second machine)
+--mode lgrpo --lr 0.0001 --seed 0 --tag _lr1e-4 --steps 2000 --eval_every 250
+--mode lgrpo --lr 0.0001 --seed 1 --tag _lr1e-4 --steps 2000 --eval_every 250
+--mode lgrpo --lr 0.0001 --seed 2 --tag _lr1e-4 --steps 2000 --eval_every 250
+--mode lgrpo --lr 0.001 --seed 0 --tag _lr1e-3 --steps 2000 --eval_every 250
+--mode lgrpo --lr 0.001 --seed 1 --tag _lr1e-3 --steps 2000 --eval_every 250
+--mode lgrpo --lr 0.001 --seed 2 --tag _lr1e-3 --steps 2000 --eval_every 250
+--mode lgrpo --G 4 --seed 0 --tag _G4 --steps 2000 --eval_every 250
+--mode lgrpo --G 4 --seed 1 --tag _G4 --steps 2000 --eval_every 250
+--mode lgrpo --G 4 --seed 2 --tag _G4 --steps 2000 --eval_every 250
+--mode lgrpo --G 16 --seed 0 --tag _G16 --steps 2000 --eval_every 250
+--mode lgrpo --G 16 --seed 1 --tag _G16 --steps 2000 --eval_every 250
+--mode lgrpo --G 16 --seed 2 --tag _G16 --steps 2000 --eval_every 250
+
+# hyper-parameter study of PPO + block reward: epochs per batch and clip (40 test scenes)
+--mode ppo --local --ppo_epochs 1 --seed 0 --tag _locE1 --steps 2000 --eval_every 250
+--mode ppo --local --ppo_epochs 1 --seed 1 --tag _locE1 --steps 2000 --eval_every 250
+--mode ppo --local --ppo_epochs 1 --seed 2 --tag _locE1 --steps 2000 --eval_every 250
+--mode ppo --local --ppo_epochs 2 --seed 0 --tag _locE2 --steps 2000 --eval_every 250
+--mode ppo --local --ppo_epochs 2 --seed 1 --tag _locE2 --steps 2000 --eval_every 250
+--mode ppo --local --ppo_epochs 2 --seed 2 --tag _locE2 --steps 2000 --eval_every 250
+--mode ppo --local --ppo_epochs 8 --seed 0 --tag _locE8 --steps 2000 --eval_every 250
+--mode ppo --local --ppo_epochs 8 --seed 1 --tag _locE8 --steps 2000 --eval_every 250
+--mode ppo --local --ppo_epochs 8 --seed 2 --tag _locE8 --steps 2000 --eval_every 250
+--mode ppo --local --ppo_clip 0.1 --seed 0 --tag _locC01 --steps 2000 --eval_every 250
+--mode ppo --local --ppo_clip 0.1 --seed 1 --tag _locC01 --steps 2000 --eval_every 250
+--mode ppo --local --ppo_clip 0.1 --seed 2 --tag _locC01 --steps 2000 --eval_every 250
+--mode ppo --local --ppo_clip 0.3 --seed 0 --tag _locC03 --steps 2000 --eval_every 250
+--mode ppo --local --ppo_clip 0.3 --seed 1 --tag _locC03 --steps 2000 --eval_every 250
+--mode ppo --local --ppo_clip 0.3 --seed 2 --tag _locC03 --steps 2000 --eval_every 250

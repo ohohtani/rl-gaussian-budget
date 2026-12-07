@@ -1,0 +1,38 @@
+DTU cross-dataset (RE10K-trained, no retraining): 15 scans, 60 examples, m=0.75 (43.75% of Gaussians kept)
+method                                 PSNR             SSIM     LPIPS   
+full (no merge, upper bound)           13.992           0.4781   0.3840   
+random                                 13.040           0.3982   0.4812   
+colvar rule                            13.305           0.4221   0.4399   
+depth rule                             12.705           0.4348   0.4338   
+REINFORCE                              12.880 +-0.198   0.4418   0.4339   (5 seeds)
+REINFORCE + block reward               13.434 +-0.014   0.4448   0.4289   (5 seeds)
+PPO                                    13.271 +-0.070   0.4470   0.4347   (5 seeds)
+PPO + block reward                     13.495 +-0.008   0.4360   0.4289   (5 seeds)
+GRPO (scene reward)                    13.275 +-0.041   0.4506   0.4321   (5 seeds)
+GRPO (scene reward = -MSE)             13.290 +-0.081   0.4523   0.4310   (5 seeds)
+block-reward GRPO                      13.467 +-0.020   0.4414   0.4271   (5 seeds)
+block-reward GRPO, MSE+LPIPS           13.381 +-0.043   0.4461   0.4269   (3 seeds)
+PPO + block reward, MSE+LPIPS          13.419 +-0.068   0.4440   0.4241   (3 seeds)
+per-scene optimisation (150 renders)   13.605           0.4397   0.4251   
+
+block reward vs scene reward (same estimator; 'n/N' = units where the first-named row is better); the last two rows: the scene reward = -MSE control
+  reinforce_loc                  vs reinforce      PSNR +0.554 p=1.6e-05 15/15 scans 58/60 ex | SSIM +0.003 p=2.6e-01 9/15 scans 34/60 ex | LPIPS -0.005 p=2.8e-02 11/15 scans 45/60 ex
+  ppo_loc                        vs ppo            PSNR +0.224 p=7.0e-04 15/15 scans 56/60 ex | SSIM -0.011 p=2.0e-03 1/15 scans 9/60 ex | LPIPS -0.006 p=8.4e-02 11/15 scans 42/60 ex
+  lgrpo                          vs grpo           PSNR +0.191 p=2.8e-03 14/15 scans 51/60 ex | SSIM -0.009 p=1.5e-03 2/15 scans 9/60 ex | LPIPS -0.005 p=7.3e-02 9/15 scans 39/60 ex
+  lgrpo                          vs grpo_mse       PSNR +0.177 p=3.2e-03 15/15 scans 50/60 ex | SSIM -0.011 p=5.2e-04 1/15 scans 7/60 ex | LPIPS -0.004 p=1.7e-01 9/15 scans 39/60 ex
+  grpo_mse                       vs grpo           PSNR +0.014 p=1.4e-02 12/15 scans 40/60 ex | SSIM +0.002 p=4.2e-05 14/15 scans 54/60 ex | LPIPS -0.001 p=1.7e-02 10/15 scans 41/60 ex
+
+vs the colvar rule and among the block-reward rows
+  lgrpo                          vs colvar         PSNR +0.161 p=6.9e-04 14/15 scans 52/60 ex | SSIM +0.019 p=3.4e-04 14/15 scans 56/60 ex | LPIPS -0.013 p=3.1e-05 14/15 scans 55/60 ex
+  ppo_loc                        vs colvar         PSNR +0.190 p=6.6e-04 14/15 scans 53/60 ex | SSIM +0.014 p=5.7e-04 14/15 scans 53/60 ex | LPIPS -0.011 p=4.2e-05 15/15 scans 53/60 ex
+  reinforce_loc                  vs colvar         PSNR +0.129 p=1.1e-03 14/15 scans 48/60 ex | SSIM +0.023 p=2.7e-04 14/15 scans 56/60 ex | LPIPS -0.011 p=6.5e-04 14/15 scans 51/60 ex
+  grpo                           vs colvar         PSNR -0.030 p=2.1e-01 5/15 scans 24/60 ex | SSIM +0.028 p=4.1e-05 15/15 scans 60/60 ex | LPIPS -0.008 p=2.6e-02 10/15 scans 41/60 ex
+  ppo                            vs colvar         PSNR -0.034 p=8.4e-02 4/15 scans 21/60 ex | SSIM +0.025 p=1.1e-04 15/15 scans 58/60 ex | LPIPS -0.005 p=1.4e-01 10/15 scans 37/60 ex
+  reinforce                      vs colvar         PSNR -0.425 p=2.2e-05 0/15 scans 2/60 ex | SSIM +0.020 p=1.9e-03 12/15 scans 50/60 ex | LPIPS -0.006 p=9.1e-02 11/15 scans 40/60 ex
+  lgrpo_lp                       vs colvar         PSNR +0.076 p=1.9e-03 12/15 scans 43/60 ex | SSIM +0.024 p=2.0e-04 14/15 scans 56/60 ex | LPIPS -0.013 p=2.1e-04 15/15 scans 52/60 ex
+  ppo_loclp                      vs colvar         PSNR +0.114 p=5.9e-03 11/15 scans 46/60 ex | SSIM +0.022 p=2.4e-04 15/15 scans 58/60 ex | LPIPS -0.016 p=7.1e-06 15/15 scans 58/60 ex
+  depth                          vs colvar         PSNR -0.600 p=3.0e-05 0/15 scans 1/60 ex | SSIM +0.013 p=2.5e-02 12/15 scans 44/60 ex | LPIPS -0.006 p=1.0e-01 9/15 scans 38/60 ex
+  random                         vs colvar         PSNR -0.265 p=5.0e-05 0/15 scans 3/60 ex | SSIM -0.024 p=5.4e-07 0/15 scans 2/60 ex | LPIPS +0.041 p=2.1e-07 0/15 scans 0/60 ex
+  ppo_loc                        vs lgrpo          PSNR +0.028 p=3.0e-03 13/15 scans 45/60 ex | SSIM -0.005 p=1.2e-03 2/15 scans 8/60 ex | LPIPS +0.002 p=4.0e-02 4/15 scans 19/60 ex
+  lgrpo_lp                       vs lgrpo          PSNR -0.085 p=8.6e-03 3/15 scans 11/60 ex | SSIM +0.005 p=2.7e-03 13/15 scans 48/60 ex | LPIPS -0.000 p=9.3e-01 6/15 scans 31/60 ex
+  ppo_loclp                      vs lgrpo          PSNR -0.048 p=2.7e-04 1/15 scans 17/60 ex | SSIM +0.003 p=4.2e-02 12/15 scans 43/60 ex | LPIPS -0.003 p=1.6e-02 10/15 scans 42/60 ex

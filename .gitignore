@@ -1,0 +1,21 @@
+# installed / downloaded by setup_*.bat|sh and download_data.py (not part of the repository)
+.venv
+mvsplat
+diff-gaussian-rasterization-modified
+data
+checkpoints
+torch_home
+# trained policy weights: GitHub release asset rl_ffgs_policies.zip (see README)
+runs/*.pt
+runs/invalid_budgetleak/*.pt
+runs/train_*.log
+!runs/train_lgrpo_fix.log
+!runs/invalid_budgetleak/train_lgrpo_s0.log
+__pycache__/
+*.part
+# set aside by grpo.py --overwrite / restarts, evaluation locks and temp files (integrity.py)
+runs/_set_aside/
+*.lock
+*.tmp
+.pytest_cache/
+.ruff_cache/

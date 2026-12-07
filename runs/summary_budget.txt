@@ -1,0 +1,45 @@
+
+== m=0.50 (gaussians 62.50%), n=130 scenes ==
+method                       PSNR             SSIM     LPIPS   
+random                       22.973           0.7008   0.3595    PSNR vs ours -1.820 (ours better 125/130)
+colvar rule                  23.385           0.7777   0.2575    PSNR vs ours -1.408 (ours better 113/130)
+depth rule                   23.186           0.8451   0.1758    PSNR vs ours -1.607 (ours better 122/130)
+REINFORCE                    22.491 +-0.675   0.8363   0.1895    PSNR vs ours -2.303 (ours better 124/130)
+REINFORCE + block reward     24.605 +-0.056   0.8441   0.1901    PSNR vs ours -0.188 (ours better 121/130)
+PPO                          23.960 +-0.379   0.8402   0.1938    PSNR vs ours -0.833 (ours better 119/130)
+PPO + block reward           24.799 +-0.032   0.8339   0.2106    PSNR vs ours +0.006 (ours better 62/130)
+GRPO (scene reward)          24.086 +-0.118   0.8464   0.1858    PSNR vs ours -0.707 (ours better 119/130)
+GRPO (scene reward = -MSE)   24.032 +-0.095   0.8471   0.1846    PSNR vs ours -0.761 (ours better 118/130)
+block-reward GRPO (ours)     24.793 +-0.055   0.8465   0.1883  
+block-reward GRPO, MSE+LPIPS reward 24.388 +-0.146   0.8443   0.1911    PSNR vs ours -0.406 (ours better 113/130)
+PPO + block reward, MSE+LPIPS 24.140 +-0.155   0.8381   0.1978    PSNR vs ours -0.653 (ours better 106/130)
+
+== m=0.75 (gaussians 43.75%), n=130 scenes ==
+method                       PSNR             SSIM     LPIPS   
+random                       21.581           0.6937   0.3608    PSNR vs ours -1.574 (ours better 126/130)
+colvar rule                  22.022           0.7865   0.2356    PSNR vs ours -1.133 (ours better 119/130)
+depth rule                   21.866           0.8220   0.2044    PSNR vs ours -1.289 (ours better 127/130)
+REINFORCE                    21.444 +-0.494   0.8175   0.2118    PSNR vs ours -1.711 (ours better 128/130)
+REINFORCE + block reward     22.982 +-0.075   0.8150   0.2200    PSNR vs ours -0.173 (ours better 109/130)
+PPO                          22.473 +-0.227   0.8131   0.2204    PSNR vs ours -0.682 (ours better 125/130)
+PPO + block reward           23.199 +-0.016   0.8094   0.2323    PSNR vs ours +0.044 (ours better 48/130)
+GRPO (scene reward)          22.505 +-0.039   0.8176   0.2156    PSNR vs ours -0.650 (ours better 125/130)
+GRPO (scene reward = -MSE)   22.460 +-0.101   0.8198   0.2136    PSNR vs ours -0.695 (ours better 126/130)
+block-reward GRPO (ours)     23.155 +-0.044   0.8176   0.2195  
+block-reward GRPO, MSE+LPIPS reward 22.966 +-0.088   0.8261   0.2076    PSNR vs ours -0.189 (ours better 103/130)
+PPO + block reward, MSE+LPIPS 22.999 +-0.096   0.8250   0.2085    PSNR vs ours -0.156 (ours better 98/130)
+
+== m=0.90 (gaussians 32.50%), n=130 scenes ==
+method                       PSNR             SSIM     LPIPS   
+random                       20.866           0.7320   0.3211    PSNR vs ours -1.016 (ours better 128/130)
+colvar rule                  21.152           0.8002   0.2252    PSNR vs ours -0.729 (ours better 121/130)
+depth rule                   21.017           0.8078   0.2178    PSNR vs ours -0.865 (ours better 125/130)
+REINFORCE                    20.836 +-0.252   0.8060   0.2224    PSNR vs ours -1.045 (ours better 126/130)
+REINFORCE + block reward     21.785 +-0.071   0.8008   0.2293    PSNR vs ours -0.097 (ours better 112/130)
+PPO                          21.383 +-0.155   0.7988   0.2317    PSNR vs ours -0.498 (ours better 125/130)
+PPO + block reward           21.906 +-0.036   0.8023   0.2329    PSNR vs ours +0.024 (ours better 43/130)
+GRPO (scene reward)          21.405 +-0.057   0.8015   0.2284    PSNR vs ours -0.476 (ours better 122/130)
+GRPO (scene reward = -MSE)   21.384 +-0.073   0.8046   0.2250    PSNR vs ours -0.497 (ours better 122/130)
+block-reward GRPO (ours)     21.881 +-0.037   0.8030   0.2297  
+block-reward GRPO, MSE+LPIPS reward 21.795 +-0.065   0.8091   0.2221    PSNR vs ours -0.087 (ours better 99/130)
+PPO + block reward, MSE+LPIPS 21.825 +-0.056   0.8081   0.2232    PSNR vs ours -0.056 (ours better 94/130)
