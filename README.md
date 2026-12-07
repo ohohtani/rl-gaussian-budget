@@ -1,4 +1,4 @@
-# 가우시안 예산 정책의 강화학습: Feed-forward 3DGS(MVSplat)에서 어느 블록을 병합할까
+# 가우시안 예산 정책의 강화학습: Feed-forward 3DGS(MVSplat)에서 어느 블록을 병합할까?
 
 > 강화학습 과제 · 양시헌 (120260614) · 정민주 (120260620)
 > 보고서: [REPORT.md](REPORT.md) · 발표 자료: [docs/gaussian_budget_rl.pdf](docs/gaussian_budget_rl.pdf) ([.pptx](docs/gaussian_budget_rl.pptx)) · 학습된 정책: [rl_ffgs_policies.zip](#학습된-정책-내려받기)
