@@ -72,6 +72,7 @@ def test_merge_count():
 
 def test_budget():
     Gp.Policy.KAPPA = 2.0
+    torch.manual_seed(0)                      # untrained weights: unseeded, the std check failed on some draws
     pol = Gp.Policy()
     gs, ctx = fake_scene(1)
     with torch.no_grad():

@@ -19,3 +19,5 @@ runs/_set_aside/
 *.tmp
 .pytest_cache/
 .ruff_cache/
+# output of demo.py
+demo_out/

@@ -1,12 +1,93 @@
 # 가우시안 예산 정책의 강화학습: Feed-forward 3DGS(MVSplat)에서 어느 블록을 병합할까?
 
 > 강화학습 과제 · 양시헌 (120260614) · 정민주 (120260620)
-> 보고서: [REPORT.md](REPORT.md) · 발표 자료: [docs/gaussian_budget_rl.pdf](docs/gaussian_budget_rl.pdf) ([.pptx](docs/gaussian_budget_rl.pptx)) · 학습된 정책: [rl_ffgs_policies.zip](#학습된-정책-내려받기)
+> **처음이면 [빠른 시작](#빠른-시작-처음-실행하는-분을-위한-5단계)부터** · 보고서: [REPORT.md](REPORT.md) · 발표 자료: [docs/gaussian_budget_rl.pdf](docs/gaussian_budget_rl.pdf) ([.pptx](docs/gaussian_budget_rl.pptx)) · 학습된 정책: [rl_ffgs_policies.zip](#학습된-정책-내려받기)
 
 **무엇을 하나.** MVSplat은 사진 2장으로 3D 장면을 한 번에 만들고, 픽셀마다 가우시안을 하나씩 둔다(131,072개). 이 저장소는 그중 2×2 블록의 75%를 병합해 가우시안을 **43.75%**로 줄일 때, **어느 블록을 병합할지**를 강화학습 정책으로 고른다.
 - 행동은 32,768개의 이진 결정이고, 보상은 렌더 품질이다.
 - 장면 PSNR 하나를 보상으로 주면 1만 개의 서로 다른 결정이 0.03 dB의 차이를 나눠 갖는다. 이 credit assignment 문제를 **블록 보상**으로 푼다: 블록마다 자기 가우시안이 그려지는 자리의 오차를 보상으로 준다.
 - 블록 보상의 효과는 REINFORCE, PPO, GRPO 세 추정량 모두에서 검증했다.
+
+## 빠른 시작: 처음 실행하는 분을 위한 5단계
+
+처음 실행할 때는 이 절의 5단계만 따라 하면 된다. 학습된 정책을 받아 테스트 장면 5개에서 결과를 직접 확인한다.
+- 걸리는 시간: 설치 약 10~20분, 데이터 약 1 GB, 데모 약 1분.
+- 학습은 필요 없다.
+- 아래 명령은 Windows 기준이다. cmd와 PowerShell 어느 쪽에서도 그대로 된다. Linux는 각 단계의 괄호 안 명령을 쓴다.
+
+**준비물** (미리 설치):
+
+| 준비물 | 확인 명령 | 비고 |
+|---|---|---|
+| NVIDIA GPU + 드라이버 | `nvidia-smi` | 데모는 GPU 메모리 약 2 GB(실측 1.9 GB). 학습·결과는 RTX 3090 24 GB에서 했다 |
+| CUDA Toolkit 13.x | `nvcc --version` | rasterizer 컴파일용. Linux는 12.6도 가능 |
+| Visual Studio 2022 Build Tools, "C++를 사용한 데스크톱 개발" | — | Windows만 필요. rasterizer 컴파일용 |
+| [uv](https://docs.astral.sh/uv/) | `uv --version` | Python 3.12 가상환경을 자동으로 만든다 |
+| git | `git --version` | |
+
+**1. 저장소 받기**
+```bash
+git clone https://github.com/ohohtani/rl-gaussian-budget.git
+cd rl-gaussian-budget
+```
+
+**2. 설치**: 가상환경, PyTorch, MVSplat, rasterizer를 한 번에 설치한다. 명령 프롬프트(cmd)와 PowerShell 모두 아래 그대로 입력한다.
+```bat
+.\setup_windows.bat
+```
+(Linux: `TORCH_CUDA=cu130 bash setup_linux.sh`)
+
+마지막 줄이 `OK 2.13.0+cu130 True`이면 성공이다. `True`는 GPU를 찾았다는 뜻이다.
+
+**3. 데이터와 MVSplat 체크포인트 받기** (평가용만, 약 1 GB). 받은 파일의 SHA-256 검사도 자동으로 한다.
+```bat
+.venv\Scripts\python download_data.py --test_only
+```
+(Linux: `.venv/bin/python download_data.py --test_only`)
+
+**4. 학습된 정책 받기**
+- [rl_ffgs_policies.zip](https://github.com/ohohtani/rl-gaussian-budget/releases/download/v1.0/rl_ffgs_policies.zip)(30 MB)을 받는다.
+- 저장소 폴더에 그대로 압축을 푼다. `runs\lgrpo_m0.75_s0_fix.pt` 같은 파일 41개가 생기면 된다.
+
+명령으로 받으려면 다음과 같이 한다.
+```bat
+curl.exe -L -o rl_ffgs_policies.zip https://github.com/ohohtani/rl-gaussian-budget/releases/download/v1.0/rl_ffgs_policies.zip
+tar -xf rl_ffgs_policies.zip
+```
+(Linux: `curl -L -O <위 주소> && unzip rl_ffgs_policies.zip`)
+
+**5. 데모 실행**
+```bat
+.venv\Scripts\python demo.py
+```
+- 대표 방법(블록 보상 GRPO, 시드 0) 정책을 테스트 장면 5개에 적용한다.
+- 같은 예산(가우시안 43.75%)의 colvar 규칙, 병합하지 않은 원본과 비교한다.
+- 이 저장소의 RTX 3090에서는 아래처럼 나온다.
+
+```
+mean over 5 scenes (PSNR dB / SSIM / LPIPS, lower LPIPS is better)
+  no merging    131072 Gaussians  25.341 / 0.8854 / 0.1098
+  colvar rule    57344 Gaussians  23.539 / 0.8390 / 0.1846
+  policy         57344 Gaussians  24.014 / 0.8557 / 0.1760
+  policy - colvar: PSNR +0.474 dB, better in 3/5 scenes
+check vs runs/eval130.json (5 scenes): max |difference| = 0 (identical)
+```
+- 마지막 줄은 데모 수치를 보고서 표의 원천 값(`runs/eval130.json`)과 대조한 결과다. 같은 GPU와 torch에서는 0이 나오고, 다른 GPU에서는 0.01 안팎의 차이가 날 수 있다.
+- `demo_out\scene0.png` ~ `scene4.png`에 비교 그림이 저장된다. 그림은 정답 | 원본 | colvar 규칙 | 정책 순서다.
+- 장면 수나 정책을 바꿀 수 있다: `python demo.py --n 20`, `python demo.py --policy runs\ppo_m0.75_s0_loc.pt`.
+- 5장면은 맛보기라서 평균이 130장면 표와 다르다. 130장면 전체 결과(colvar 대비 +1.13 dB)를 확인하는 방법은 아래 [실행](#실행)의 A에 있다.
+
+**자주 막히는 곳**
+
+| 증상 | 해결 |
+|---|---|
+| `Visual Studio C++ build tools not found` | VS 2022 Build Tools에서 "C++를 사용한 데스크톱 개발" 워크로드를 설치한다 |
+| 2단계 마지막 줄이 `... False` | GPU 드라이버가 CUDA 13을 지원하는지 `nvidia-smi`로 확인한다 (드라이버 580 이상) |
+| `policy not found` | 4단계의 zip을 **저장소 폴더 바로 아래**에 풀었는지 확인한다 (`runs\*.pt`가 있어야 함) |
+| `SHA-256 mismatch` | 다운로드가 깨진 것이다. 해당 파일을 지우고 3단계를 다시 실행한다 (다 받은 파일은 건너뜀) |
+| 그 밖의 명령에서 `python`이 가리키는 것 | 이 README의 `python`은 모두 `.venv\Scripts\python`(Linux `.venv/bin/python`)이다. 가상환경을 켜려면 `.venv\Scripts\activate` |
+
+학습을 처음부터 다시 하는 방법과 전체 평가는 아래 [실행](#실행)에 있다. 학습에는 train 데이터 약 3 GB가 더 필요하다(`download_data.py`).
 
 ## 결과 (RE10K 테스트 130장면 = 개발 40 + 하이퍼파라미터 선택에 쓰지 않은 90, 가우시안 43.75%, 최종 step 정책)
 
@@ -59,7 +140,7 @@ GPU(CUDA)가 필요하다. 학습은 Windows 11(RTX 3090)과 Linux GPU 서버에
 
 **Windows** (uv, git, Visual Studio 2022 Build Tools의 C++ 도구, CUDA Toolkit 13.x 필요. Visual Studio 위치는 `vswhere`로 찾는다):
 ```bat
-setup_windows.bat
+.\setup_windows.bat
 ```
 **Linux** (uv, git, nvcc 필요. `TORCH_CUDA`는 설치된 nvcc 버전에 맞춘다. torch 2.13.0의 Linux 휠은 cu126과 cu130에만 있다):
 ```bash
@@ -166,6 +247,7 @@ python make_slides.py              # docs/gaussian_budget_rl.pptx
 
 | 파일 | 내용 |
 |---|---|
+| [demo.py](demo.py) | 빠른 확인: 학습된 정책 하나를 테스트 장면 N개에 적용해 원본·colvar 규칙과 비교하고 그림 저장 |
 | [grpo.py](grpo.py) | MDP(상태 지도, 정책 네트워크, 예산 shift), 블록 보상, 네 가지 학습 모드, 평가 |
 | [merge.py](merge.py) | 2×2 블록 병합(대표 가우시안 + 공분산 ×4), 블록 색 변화량 |
 | [common.py](common.py) | MVSplat 모델·RE10K 로더(저자 코드 사용), 렌더, PSNR/SSIM/LPIPS |
